@@ -6,7 +6,7 @@
 <title>Ruang Ujian</title>
 <meta name="claude:search" content="Ruang Ujian adalah aplikasi ujian online bertema gelap dalam Bahasa Indonesia. Partisipan menggambar di kanvas dan menulis esai dengan pengawasan anti-curang, sedangkan guru memantau hasil dan log pelanggaran lewat dasbor. Mirip aplikasi CBT atau proctoring sederhana.">
 <style>
-:root{color-scheme:dark;--bg:#0b0b0f;--card:#15151c;--line:#26262f;--tx:#ececf1;--mut:#8b8b99;--ac:#7c8cff;--red:#ff4d5e;--grn:#3ecf8e;--ylw:#f5b942;
+:root{color-scheme:dark;--bg:#0b0b0f;--card:#15151c;--line:#26262f;--tx:#ececf1;--mut:#8b8b99;--ac:#ffb020;--red:#ff4d5e;--grn:#3ecf8e;--ylw:#f5b942;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
 *,*::before,*::after{box-sizing:border-box}
@@ -45,7 +45,7 @@ th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid va
 th{color:var(--mut);font-weight:600;background:var(--card)}
 td img{width:120px;border-radius:6px;background:#f4f4f5;display:block}
 .bd{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600}
-.bd.m{background:#2a2540;color:var(--ac)}.bd.s{background:#12301f;color:var(--grn)}.bd.t{background:#3a1519;color:var(--red)}
+.bd.m{background:#3a2c10;color:var(--ac)}.bd.s{background:#12301f;color:var(--grn)}.bd.t{background:#3a1519;color:var(--red)}
 ul{margin:4px 0 0;padding-left:16px;color:var(--mut)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .es{max-width:240px;white-space:pre-wrap;word-break:break-word}
@@ -55,16 +55,16 @@ ul{margin:4px 0 0;padding-left:16px;color:var(--mut)}
 <div id="banner"></div>
 
 <section id="pLogin" class="pg on"><div class="login">
-<h1>Ruang Ujian</h1><p class="mut">Ujian online dengan pengawasan anti-curang.</p>
+<h1> Ujian Orowodol 😹</h1><p class="mut">Tong Nyontek Kehed! </p>
 <div class="card">
-<label for="nm">Nama Lengkap Partisipan</label><input id="nm" autocomplete="off" placeholder="Nama lengkap">
-<label for="kd">Kode Ujian</label><input id="kd" autocomplete="off" autocapitalize="characters" placeholder="Kode ujian">
+<label for="nm">Ngaran Lengkap Umak (Tong Ngawur)</label><input id="nm" autocomplete="off" placeholder="Isian ku ngaran umak">
+<label for="kd">Kode Ujian (tanya si gondrong)</label><input id="kd" autocomplete="off" autocapitalize="characters" placeholder="Kodena Naon Cik??">
 <div class="err" id="e1"></div>
-<button class="full" id="bMasuk">Masuk Ujian</button>
-<button class="full sec" id="bGuru">Masuk sebagai Guru (Pantau Live)</button>
+<button class="full" id="bMasuk">Gas Abus Ah 🔥</button>
+<button class="full sec" id="bGuru">Mode Guru (gondrong only)</button>
 <div id="pinBox" style="display:none">
-<label for="pin">PIN Rahasia Guru</label><input id="pin" type="password" autocomplete="off" placeholder="PIN">
-<div class="err" id="e2"></div><button class="full" id="bPin">Buka Dasbor</button></div>
+<label for="pin">PIN Rahasia Guru</label><input id="pin" type="password" autocomplete="off" placeholder="PIN Moal Bebeja">
+<div class="err" id="e2"></div><button class="full" id="bPin">Buka Markas Guru</button></div>
 </div></div></section>
 
 <section id="pExam" class="pg">
@@ -76,15 +76,15 @@ ul{margin:4px 0 0;padding-left:16px;color:var(--mut)}
 <button class="sw" data-c="#e5303f" style="background:#e5303f" aria-label="Merah"></button>
 <button class="sw" data-c="#2f6bff" style="background:#2f6bff" aria-label="Biru"></button>
 <button class="sw" data-c="#1fa463" style="background:#1fa463" aria-label="Hijau"></button>
-<button class="sec sm" id="bClr" style="margin-left:auto">Hapus Kanvas</button></div></div>
-<div class="card q"><div class="wm"><span id="wm2"></span></div><div style="position:relative">2. Jelaskan gambar tersebut ( jangan tanya AI!!! goblog )
-<textarea id="es" placeholder="Ketik jawaban Anda di sini…" style="margin-top:10px"></textarea></div></div>
-<button class="full" id="bKum">Kumpulkan Ujian</button>
-<div id="done"><div><h1 id="dT"></h1><p class="mut" id="dP"></p><button class="full" id="bBack">Kembali ke Halaman Masuk</button></div></div>
+<button class="sec sm" id="bClr" style="margin-left:auto">Hapus Semua</button></div></div>
+<div class="card q"><div class="wm"><span id="wm2"></span></div><div style="position:relative">2. Jelaskan gambar tersebut ( ntong nanya ai nya bisi siga seseorang )
+<textarea id="es" placeholder="Ngetik jawabannya di sini…" style="margin-top:10px"></textarea></div></div>
+<button class="full" id="bKum">Kumpulken Ujian 📤</button>
+<div id="done"><div><h1 id="dT"></h1><p class="mut" id="dP"></p><button class="full" id="bBack">Balik ke awal</button></div></div>
 </section>
 
 <section id="pGuru" class="pg">
-<div class="top"><div><h2>Dasbor Guru</h2><span class="mut">Pemantauan langsung · diperbarui otomatis</span></div>
+<div class="top"><div><h2>Markas Guru 🕵️</h2><span class="mut">Live, update sendiri</span></div>
 <div style="display:flex;gap:8px"><button class="dng sm" id="bRes">Reset Semua Data</button><button class="sec sm" id="bOut">Keluar</button></div></div>
 <div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Hasil Gambar</th><th>Jawaban Esai</th><th>Log Pelanggaran</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
 <p class="mut">Data tersimpan di Firebase dan diperbarui otomatis dari semua perangkat.</p>
@@ -121,16 +121,16 @@ blank();
 /* LOGIN */
 $('#bMasuk').onclick=async function(){
   var n=$('#nm').value.trim(),k=$('#kd').value.trim().toUpperCase();
-  if(!n){$('#e1').textContent='Nama lengkap wajib diisi.';return}
-  if(k!=='UJIAN123'){$('#e1').textContent='Kode ujian tidak valid.';return}
-  var key=fk(n),p=null;$('#e1').textContent='Menghubungkan…';
-  try{var sn=await get(ref(db,'ujian/'+key));p=sn.val()}catch(e){$('#e1').textContent='Gagal terhubung ke database.';return}
-  if(p&&p.status!=='Mengerjakan'){$('#e1').textContent='Anda sudah berstatus “'+p.status+'”. Minta guru menekan Izinkan Ulang.';return}
+  if(!n){$('#e1').textContent='Ngaran kosong ai maneh, ISIAN!!';return}
+  if(k!=='UJIAN123'){$('#e1').textContent='Kode salah ai maneh, ngasal sia mah';return}
+  var key=fk(n),p=null;$('#e1').textContent='Kalem, nyambungken hela…';
+  try{var sn=await get(ref(db,'ujian/'+key));p=sn.val()}catch(e){$('#e1').textContent='Gagal nyambung, boga kuota te?.';return}
+  if(p&&p.status!=='Mengerjakan'){$('#e1').textContent='Ngges rengse mang “'+p.status+'”. Menta si gondrong jang izinken ulang nya.';return}
   $('#e1').textContent='';startExam(n,key,p);
 };
 $('#bGuru').onclick=function(){$('#pinBox').style.display='block';$('#pin').focus()};
 $('#bPin').onclick=function(){
-  if($('#pin').value.trim()!=='GURU99'){$('#e2').textContent='PIN salah.';return}
+  if($('#pin').value.trim()!=='GURU99'){$('#e2').textContent='PIN salah koplok';return}
   $('#e2').textContent='';$('#pin').value='';show('pGuru');cache={};last={};listenAll();
 };
 $('#bOut').onclick=function(){if(unsubG){unsubG();unsubG=null}cache={};last={};show('pLogin')};
@@ -156,7 +156,7 @@ function tick(){
   if(p.status!=='Mengerjakan'){stop();show('pLogin');return}
   var r=Math.max(0,DUR-Math.floor((Date.now()-p.start)/1000));
   var el=$('#hT');el.textContent=pad(Math.floor(r/60))+':'+pad(r%60);el.className='tm'+(r<=60?' low':'');
-  if(r<=0)finish('Selesai','Waktu habis','Jawaban Anda otomatis dikumpulkan.');
+  if(r<=0)finish('Selesai','Waktu Beak!','Jawaban umak otomatis dikumpulken.');
 }
 function stop(){active=false;clearInterval(tmr);clearInterval(sav)}
 function persist(status){
@@ -169,7 +169,7 @@ function finish(status,t,m){
   if(!active)return;persist(status);stop();
   $('#dT').textContent=t;$('#dP').textContent=m;$('#done').classList.add('on');
 }
-function hv(n){var e=$('#hV');e.textContent='Pelanggaran '+n+'/'+MAX;e.className='vio'+(n>=MAX?' d':n>0?' w':'')}
+function hv(n){var e=$('#hV');e.textContent='Pelanggaran eta euy '+n+'/'+MAX;e.className='vio'+(n>=MAX?' d':n>0?' w':'')}
 var bt=null;
 function banner(m){var b=$('#banner');b.textContent='⚠ '+m;b.classList.add('on');clearTimeout(bt);bt=setTimeout(function(){b.classList.remove('on')},4500)}
 function violation(why){
@@ -177,8 +177,8 @@ function violation(why){
   if(now-t0<1500||now-lastV<1500)return;lastV=now;
   var d=load(),p=d[cur];if(!p||p.status!=='Mengerjakan')return;
   p.v.push({t:now,r:why});save(d);hv(p.v.length);
-  if(p.v.length>=MAX){banner('Pelanggaran ke-'+MAX+': '+why+'. Ujian terkunci.');finish('Terkunci Pelanggaran','Ujian terkunci','Batas pelanggaran tercapai. Jawaban Anda otomatis dikumpulkan.')}
-  else banner('PELANGGARAN '+p.v.length+'/'+MAX+' — '+why+' ('+hms(now)+')');
+  if(p.v.length>=MAX){banner('Pelanggaran ke-'+MAX+': '+why+'. Ujian terkunci.');finish('Terkunci Pelanggaran','Kakonci, mang 🔒','ngges aya 3x ngalanggar. Jawabanna otomatis dikumpulken LEBOK!.')}
+  else banner('WOY! PELANGGARAN '+p.v.length+'/'+MAX+' — '+why+' ('+hms(now)+')');
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden)violation('Pindah tab / layar terkunci')});
 window.addEventListener('blur',function(){violation('Fokus layar hilang (Control Center / overlay)')});
@@ -209,23 +209,23 @@ $('#bClr').onclick=blank;
 var kt=null;
 $('#bKum').onclick=function(){
   var b=$('#bKum');
-  if(b.dataset.s){clearTimeout(kt);b.textContent='Kumpulkan Ujian';delete b.dataset.s;finish('Selesai','Ujian dikumpulkan','Terima kasih, jawaban Anda sudah tersimpan.');return}
-  b.dataset.s=1;b.textContent='Yakin? Tap sekali lagi untuk mengumpulkan';
-  kt=setTimeout(function(){b.textContent='Kumpulkan Ujian';delete b.dataset.s},4000);
+  if(b.dataset.s){clearTimeout(kt);b.textContent='Kumpulken Ujian 📤';delete b.dataset.s;finish('Beres','Kakumpul euy! 🎉','Nuhun mang ah, jawabanna aman.');return}
+  b.dataset.s=1;b.textContent='Yakin? Aslina Mang, Sok Tap sakali dei';
+  kt=setTimeout(function(){b.textContent='Kumpulken Ujian 📤';delete b.dataset.s},4000);
 };
 
 /* DASBOR GURU */
 function render(){
   var d=load(),n=Object.keys(d),h='';
-  if(!n.length)h='<tr><td colspan="6" class="mut">Belum ada partisipan.</td></tr>';
+  if(!n.length)h='<tr><td colspan="6" class="mut">ncan aya nu abus.</td></tr>';
   n.forEach(function(k){
-    var p=d[k],c=p.status==='Mengerjakan'?'m':p.status==='Selesai'?'s':'t',v=p.v||[];
+    var p=d[k],c=p.status==='Ker Ngagawean'?'m':p.status==='beres euy si eta'?'s':'t',v=p.v||[];
     h+='<tr><td><b>'+esc(p.name||k)+'</b></td><td><span class="bd '+c+'">'+esc(p.status)+'</span></td>'
      +'<td>'+(p.img?'<img src="'+esc(p.img)+'" alt="Gambar">':'<span class="mut">—</span>')+'</td>'
      +'<td class="es">'+(p.essay?esc(p.essay):'<span class="mut">Belum ada</span>')+'</td>'
      +'<td><b style="color:'+(v.length?'var(--red)':'var(--grn)')+'">▼ '+v.length+'x</b>'
      +(v.length?'<ul>'+v.map(function(x){return'<li>'+hms(x.t)+' — '+esc(x.r)+'</li>'}).join('')+'</ul>':'')+'</td>'
-     +'<td><button class="sec sm" data-n="'+esc(k)+'">Izinkan Ulang</button></td></tr>';
+     +'<td><button class="sec sm" data-n="'+esc(k)+'">Izinken Ulang</button></td></tr>';
   });
   $('#tb').innerHTML=h;
 }
