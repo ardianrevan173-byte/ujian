@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Ujian</title>
+<meta name="claude:search" content="Ruang Ujian adalah aplikasi ujian online bertema gelap dalam Bahasa Indonesia. Partisipan menggambar di kanvas dan menulis esai dengan pengawasan anti-curang, sedangkan guru memantau hasil dan log pelanggaran lewat dasbor. Mirip aplikasi CBT atau proctoring sederhana.">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0f;--card:#15151c;--line:#26262f;--tx:#ececf1;--mut:#8b8b99;--ac:#7c8cff;--red:#ff4d5e;--grn:#3ecf8e;--ylw:#f5b942;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.pg{display:none;max-width:900px;margin:0 auto;padding:16px}.pg.on{display:block}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:18px;margin:0}
+.mut{color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+input,textarea{width:100%;background:#0f0f15;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:16px;outline:none}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{min-height:130px;resize:vertical}
+button{font:inherit;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;background:var(--ac);color:#0b0b0f;font-weight:600;touch-action:manipulation}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--line)}
+button.dng{background:var(--red);color:#fff}button.sm{padding:7px 10px;font-size:13px}
+.full{width:100%;margin-top:14px}
+.login{max-width:420px;margin-top:8vh}
+.err{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,11,15,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;margin:-16px -16px 14px}
+.hdr b{display:block;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm{font:700 20px ui-monospace,Menlo,monospace}.tm.low{color:var(--red)}
+.vio{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--line)}.vio.w{color:var(--ylw);border-color:var(--ylw)}.vio.d{color:var(--red);border-color:var(--red)}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
+.wm span{transform:rotate(-18deg);font-size:34px;font-weight:800;color:#fff;opacity:.055;white-space:nowrap}
+.q{position:relative;font-weight:600}
+canvas{width:100%;aspect-ratio:3/2;background:#f4f4f5;border-radius:10px;touch-action:none;display:block}
+.tools{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0}.sw.on{border-color:#fff}
+#banner{position:fixed;left:0;right:0;top:0;z-index:50;background:var(--red);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;font-weight:600;text-align:center;transform:translateY(-120%);transition:transform .25s}
+#banner.on{transform:none}
+#done{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#done.on{display:flex}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--mut);font-weight:600;background:var(--card)}
+td img{width:120px;border-radius:6px;background:#f4f4f5;display:block}
+.bd{display:inline-block;padding:3px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.bd.m{background:#2a2540;color:var(--ac)}.bd.s{background:#12301f;color:var(--grn)}.bd.t{background:#3a1519;color:var(--red)}
+ul{margin:4px 0 0;padding-left:16px;color:var(--mut)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.es{max-width:240px;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+
+<section id="pLogin" class="pg on"><div class="login">
+<h1>Ruang Ujian</h1><p class="mut">Ujian online dengan pengawasan anti-curang.</p>
+<div class="card">
+<label for="nm">Nama Lengkap Partisipan</label><input id="nm" autocomplete="off" placeholder="Nama lengkap">
+<label for="kd">Kode Ujian</label><input id="kd" autocomplete="off" autocapitalize="characters" placeholder="Kode ujian">
+<div class="err" id="e1"></div>
+<button class="full" id="bMasuk">Masuk Ujian</button>
+<button class="full sec" id="bGuru">Masuk sebagai Guru (Pantau Live)</button>
+<div id="pinBox" style="display:none">
+<label for="pin">PIN Rahasia Guru</label><input id="pin" type="password" autocomplete="off" placeholder="PIN">
+<div class="err" id="e2"></div><button class="full" id="bPin">Buka Dasbor</button></div>
+</div></div></section>
+
+<section id="pExam" class="pg">
+<div class="hdr"><div><b id="hN"></b><span class="mut">Partisipan</span></div><div class="tm" id="hT">15:00</div><div class="vio" id="hV">Pelanggaran 0/3</div></div>
+<div class="card q"><div class="wm"><span id="wm1"></span></div><div style="position:relative">1. GAMBARKAN PISTOL ARAB LENGKAP DENGAN BULU, SEKREATIF MUNGKIN!</div></div>
+<div class="card"><canvas id="cv" width="900" height="600"></canvas>
+<div class="tools"><span class="mut">Kuas:</span>
+<button class="sw on" data-c="#111111" style="background:#111" aria-label="Hitam"></button>
+<button class="sw" data-c="#e5303f" style="background:#e5303f" aria-label="Merah"></button>
+<button class="sw" data-c="#2f6bff" style="background:#2f6bff" aria-label="Biru"></button>
+<button class="sw" data-c="#1fa463" style="background:#1fa463" aria-label="Hijau"></button>
+<button class="sec sm" id="bClr" style="margin-left:auto">Hapus Kanvas</button></div></div>
+<div class="card q"><div class="wm"><span id="wm2"></span></div><div style="position:relative">2. Jelaskan gambar tersebut ( jangan tanya AI!!! goblog )
+<textarea id="es" placeholder="Ketik jawaban Anda di sini…" style="margin-top:10px"></textarea></div></div>
+<button class="full" id="bKum">Kumpulkan Ujian</button>
+<div id="done"><div><h1 id="dT"></h1><p class="mut" id="dP"></p><button class="full" id="bBack">Kembali ke Halaman Masuk</button></div></div>
+</section>
+
+<section id="pGuru" class="pg">
+<div class="top"><div><h2>Dasbor Guru</h2><span class="mut">Pemantauan langsung · diperbarui otomatis</span></div>
+<div style="display:flex;gap:8px"><button class="dng sm" id="bRes">Reset Semua Data</button><button class="sec sm" id="bOut">Keluar</button></div></div>
+<div class="tw"><table><thead><tr><th>Nama</th><th>Status</th><th>Hasil Gambar</th><th>Jawaban Esai</th><th>Log Pelanggaran</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="mut">Data tersimpan di Firebase dan diperbarui otomatis dari semua perangkat.</p>
+</section>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getDatabase,ref,set,remove,onValue,get} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const app=initializeApp({apiKey:"AIzaSyDIgv6Dg8EFGNMyxMLhHZvBYIJeTNdReZg",authDomain:"tes-ujian-capruk.firebaseapp.com",databaseURL:"https://tes-ujian-capruk-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"tes-ujian-capruk",storageBucket:"tes-ujian-capruk.firebasestorage.app",messagingSenderId:"412577759239",appId:"1:412577759239:web:39aa56fcbb43842d8aeaa2"});
+const db=getDatabase(app);
+(function(){
+var K='ru_data',C='ru_cur',MAX=3,DUR=900,$=function(s){return document.querySelector(s)};
+var cache={},last={},unsub=null,unsubG=null;
+function fk(n){return n.replace(/[.#$\/\[\]]/g,'_').slice(0,60)}
+function norm(p){p.v=p.v||[];p.img=p.img||'';p.essay=p.essay||'';return p}
+function load(){return cache}
+function save(d){
+  cache=d;
+  Object.keys(last).forEach(function(k){if(!(k in d)){remove(ref(db,'ujian/'+k));delete last[k]}});
+  Object.keys(d).forEach(function(k){var j=JSON.stringify(d[k]);if(last[k]!==j){last[k]=j;set(ref(db,'ujian/'+k),d[k])}});
+}
+function listenOwn(key){if(unsub)unsub();unsub=onValue(ref(db,'ujian/'+key),function(s){var v=s.val();if(v){cache[key]=norm(v);last[key]=JSON.stringify(cache[key])}else{delete cache[key];delete last[key]}})}
+function listenAll(){if(unsubG)unsubG();unsubG=onValue(ref(db,'ujian'),function(s){var v=s.val()||{};cache=v;last={};Object.keys(v).forEach(function(k){norm(v[k]);last[k]=JSON.stringify(v[k])});render()},function(){$('#tb').innerHTML='<tr><td colspan="6" class="mut">Gagal membaca database.</td></tr>'})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function show(id){document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on')});$('#'+id).classList.add('on');window.scrollTo(0,0)}
+function pad(n){return n<10?'0'+n:''+n}
+function hms(t){var d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
+
+var cur=null,active=false,lastV=0,t0=0,tmr=null,sav=null,guruTmr=null;
+var cv=$('#cv'),cx=cv.getContext('2d'),color='#111111',drawing=false;
+function blank(){cx.fillStyle='#f4f4f5';cx.fillRect(0,0,cv.width,cv.height)}
+blank();
+
+/* LOGIN */
+$('#bMasuk').onclick=async function(){
+  var n=$('#nm').value.trim(),k=$('#kd').value.trim().toUpperCase();
+  if(!n){$('#e1').textContent='Nama lengkap wajib diisi.';return}
+  if(k!=='UJIAN123'){$('#e1').textContent='Kode ujian tidak valid.';return}
+  var key=fk(n),p=null;$('#e1').textContent='Menghubungkan…';
+  try{var sn=await get(ref(db,'ujian/'+key));p=sn.val()}catch(e){$('#e1').textContent='Gagal terhubung ke database.';return}
+  if(p&&p.status!=='Mengerjakan'){$('#e1').textContent='Anda sudah berstatus “'+p.status+'”. Minta guru menekan Izinkan Ulang.';return}
+  $('#e1').textContent='';startExam(n,key,p);
+};
+$('#bGuru').onclick=function(){$('#pinBox').style.display='block';$('#pin').focus()};
+$('#bPin').onclick=function(){
+  if($('#pin').value.trim()!=='GURU99'){$('#e2').textContent='PIN salah.';return}
+  $('#e2').textContent='';$('#pin').value='';show('pGuru');cache={};last={};listenAll();
+};
+$('#bOut').onclick=function(){if(unsubG){unsubG();unsubG=null}cache={};last={};show('pLogin')};
+$('#bBack').onclick=function(){$('#done').classList.remove('on');$('#nm').value='';show('pLogin')};
+
+/* UJIAN */
+function startExam(n,key,p0){
+  if(unsubG){unsubG();unsubG=null}
+  cache={};last={};var d=cache,p=d[key]=p0?norm(p0):{name:n,status:'Mengerjakan',start:Date.now(),v:[],img:'',essay:''};
+  if(!p0)save(d);else last[key]=JSON.stringify(p);
+  listenOwn(key);cur=key;t0=Date.now();lastV=0;
+  $('#hN').textContent=n;$('#wm1').textContent=$('#wm2').textContent=n;
+  $('#es').value=p.essay||'';blank();
+  if(p.img){var im=new Image();im.onload=function(){cx.drawImage(im,0,0,cv.width,cv.height)};im.src=p.img}
+  show('pExam');active=true;hv(p.v.length);tick();
+  clearInterval(tmr);tmr=setInterval(tick,500);
+  clearInterval(sav);sav=setInterval(function(){persist()},4000);
+  try{localStorage.setItem(C,n)}catch(e){}
+}
+function tick(){
+  var d=load(),p=d[cur];
+  if(!p){stop();show('pLogin');return}
+  if(p.status!=='Mengerjakan'){stop();show('pLogin');return}
+  var r=Math.max(0,DUR-Math.floor((Date.now()-p.start)/1000));
+  var el=$('#hT');el.textContent=pad(Math.floor(r/60))+':'+pad(r%60);el.className='tm'+(r<=60?' low':'');
+  if(r<=0)finish('Selesai','Waktu habis','Jawaban Anda otomatis dikumpulkan.');
+}
+function stop(){active=false;clearInterval(tmr);clearInterval(sav)}
+function persist(status){
+  var d=load(),p=d[cur];if(!p)return null;
+  try{p.img=cv.toDataURL('image/jpeg',.7)}catch(e){}
+  p.essay=$('#es').value;if(status)p.status=status;
+  save(d);return p;
+}
+function finish(status,t,m){
+  if(!active)return;persist(status);stop();
+  $('#dT').textContent=t;$('#dP').textContent=m;$('#done').classList.add('on');
+}
+function hv(n){var e=$('#hV');e.textContent='Pelanggaran '+n+'/'+MAX;e.className='vio'+(n>=MAX?' d':n>0?' w':'')}
+var bt=null;
+function banner(m){var b=$('#banner');b.textContent='⚠ '+m;b.classList.add('on');clearTimeout(bt);bt=setTimeout(function(){b.classList.remove('on')},4500)}
+function violation(why){
+  if(!active)return;var now=Date.now();
+  if(now-t0<1500||now-lastV<1500)return;lastV=now;
+  var d=load(),p=d[cur];if(!p||p.status!=='Mengerjakan')return;
+  p.v.push({t:now,r:why});save(d);hv(p.v.length);
+  if(p.v.length>=MAX){banner('Pelanggaran ke-'+MAX+': '+why+'. Ujian terkunci.');finish('Terkunci Pelanggaran','Ujian terkunci','Batas pelanggaran tercapai. Jawaban Anda otomatis dikumpulkan.')}
+  else banner('PELANGGARAN '+p.v.length+'/'+MAX+' — '+why+' ('+hms(now)+')');
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)violation('Pindah tab / layar terkunci')});
+window.addEventListener('blur',function(){violation('Fokus layar hilang (Control Center / overlay)')});
+var W=innerWidth,H=innerHeight;
+window.addEventListener('resize',function(){
+  var w=innerWidth,h=innerHeight,kb=document.activeElement&&document.activeElement.tagName==='TEXTAREA';
+  var big=Math.abs(w-W)/W>.15||(!kb&&Math.abs(h-H)/H>.3);
+  if(active&&big)violation('Perubahan ukuran layar / split screen');
+  W=w;H=h;
+});
+document.addEventListener('touchstart',function(e){if(e.touches.length>=3)violation('Sentuhan 3 jari / gestur screenshot')},{passive:true});
+document.addEventListener('keydown',function(e){
+  var k=(e.key||'').toLowerCase();
+  if(k==='f12'||(e.ctrlKey&&e.shiftKey&&'ijc'.indexOf(k)>-1)||(e.metaKey&&e.altKey&&'ijc'.indexOf(k)>-1)||(e.ctrlKey&&k==='u')){e.preventDefault();violation('Membuka Inspect Element / F12')}
+});
+document.addEventListener('contextmenu',function(e){if(active)e.preventDefault()});
+
+/* KANVAS */
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('pointerdown',function(e){if(!active)return;drawing=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}
+  var p=pos(e);cx.strokeStyle=color;cx.lineWidth=5;cx.lineCap=cx.lineJoin='round';cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x+.1,p.y);cx.stroke();e.preventDefault()});
+cv.addEventListener('pointermove',function(e){if(!drawing)return;var p=pos(e);cx.lineTo(p.x,p.y);cx.stroke();e.preventDefault()});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){cv.addEventListener(n,function(){drawing=false})});
+document.querySelectorAll('.sw').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('.sw').forEach(function(x){x.classList.remove('on')});b.classList.add('on');color=b.dataset.c}});
+$('#bClr').onclick=blank;
+
+var kt=null;
+$('#bKum').onclick=function(){
+  var b=$('#bKum');
+  if(b.dataset.s){clearTimeout(kt);b.textContent='Kumpulkan Ujian';delete b.dataset.s;finish('Selesai','Ujian dikumpulkan','Terima kasih, jawaban Anda sudah tersimpan.');return}
+  b.dataset.s=1;b.textContent='Yakin? Tap sekali lagi untuk mengumpulkan';
+  kt=setTimeout(function(){b.textContent='Kumpulkan Ujian';delete b.dataset.s},4000);
+};
+
+/* DASBOR GURU */
+function render(){
+  var d=load(),n=Object.keys(d),h='';
+  if(!n.length)h='<tr><td colspan="6" class="mut">Belum ada partisipan.</td></tr>';
+  n.forEach(function(k){
+    var p=d[k],c=p.status==='Mengerjakan'?'m':p.status==='Selesai'?'s':'t',v=p.v||[];
+    h+='<tr><td><b>'+esc(p.name||k)+'</b></td><td><span class="bd '+c+'">'+esc(p.status)+'</span></td>'
+     +'<td>'+(p.img?'<img src="'+esc(p.img)+'" alt="Gambar">':'<span class="mut">—</span>')+'</td>'
+     +'<td class="es">'+(p.essay?esc(p.essay):'<span class="mut">Belum ada</span>')+'</td>'
+     +'<td><b style="color:'+(v.length?'var(--red)':'var(--grn)')+'">▼ '+v.length+'x</b>'
+     +(v.length?'<ul>'+v.map(function(x){return'<li>'+hms(x.t)+' — '+esc(x.r)+'</li>'}).join('')+'</ul>':'')+'</td>'
+     +'<td><button class="sec sm" data-n="'+esc(k)+'">Izinkan Ulang</button></td></tr>';
+  });
+  $('#tb').innerHTML=h;
+}
+$('#tb').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-n]');if(!b)return;
+  var d=load();delete d[b.dataset.n];save(d);render();
+});
+var rt=null;
+$('#bRes').onclick=function(){
+  var b=$('#bRes');
+  if(b.dataset.s){clearTimeout(rt);save({});delete b.dataset.s;b.textContent='Reset Semua Data';render();return}
+  b.dataset.s=1;b.textContent='Yakin? Tap lagi';
+  rt=setTimeout(function(){b.textContent='Reset Semua Data';delete b.dataset.s},3500);
+};
+window.addEventListener('storage',function(){if($('#pGuru').classList.contains('on'))render()});
+window.addEventListener('beforeunload',function(){if(active)persist()});
+})();
+</script>
+</body>
+</html>
